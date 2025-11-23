@@ -1,0 +1,35 @@
+ services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: practice_root_password
+      MYSQL_DATABASE: practice
+      MYSQL_USER: practice_user
+      MYSQL_PASSWORD: practice_password
+    ports:
+      - "4307:3306"
+    volumes:
+      - practice_mysql_data:/var/lib/mysql
+    networks:
+      - practice_demo_network
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: mysql
+      PMA_USER: practice_user
+      PMA_PASSWORD: practice_password
+    ports:
+      - "8083:80"
+    depends_on:
+      - mysql
+    networks:
+      - practice_demo_network
+
+ volumes:
+  practice_mysql_data:
+
+ networks:
+  practice_demo_network:
